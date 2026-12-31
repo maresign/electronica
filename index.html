@@ -173,7 +173,7 @@
                         <div class="px-3 mb-2 text-[11px] font-bold text-slate-400 uppercase tracking-wider">System & Security</div>
                         <div class="space-y-1">
                             <button onclick="switchTab('kyc', this)" class="menu-item w-full flex items-center gap-2.5 px-3 py-2 text-xs font-semibold rounded-lg text-slate-600 hover:bg-slate-100 transition-all">
-                                ⚙️ ArkSigner KYB Profile
+                                ⚙️ Trust Service Provider Profile
                             </button>
                         </div>
                     </div>
@@ -221,7 +221,7 @@
                         <table class="w-full min-w-[800px] text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
-                                    <th class="p-4">ACL Receipt (Download JSON)</th>
+                                    <th class="p-4">Simulated Receipt (Download JSON)</th>
                                     <th class="p-4">Timestamp</th>
                                     <th class="p-4">Document No</th>
                                     <th class="p-4">Action</th>
@@ -354,8 +354,8 @@
             <!-- TAB 6: KYC -->
             <section id="view-kyc" class="view-section">
                 <div class="mb-6">
-                    <h1 class="text-xl font-bold text-corporate">⚙️ ArkSigner KYB Profile</h1>
-                    <p class="text-xs text-textMuted mt-1">Cryptographic identity details of the current session. <strong>Simulated view:</strong> in production these values come from ArkSigner (QES/e-seal issuer); no live certificate is queried on this page. Real cryptographic verification runs in the <button onclick="switchTab('lab', document.querySelector('.menu-item[onclick*=lab]'))" class="underline font-semibold text-accentBlue">Verification Lab</button>.</p>
+                    <h1 class="text-xl font-bold text-corporate">⚙️ Trust Service Provider Profile</h1>
+                    <p class="text-xs text-textMuted mt-1">Cryptographic identity details of the current session. <strong>Simulated view:</strong> in production these values come from an authorised qualified trust service provider; no live certificate is queried on this page. Real cryptographic verification runs in the <button onclick="switchTab('lab', document.querySelector('.menu-item[onclick*=lab]'))" class="underline font-semibold text-accentBlue">Verification Lab</button>.</p>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -370,14 +370,14 @@
                     </div>
 
                     <div class="bg-white border border-slate-200 rounded-xl p-6 border-t-4 border-t-purple-600 shadow-sm">
-                        <h3 class="font-bold text-corporate text-sm mb-4">💳 Cryptographic Hardware & Azure</h3>
+                        <h3 class="font-bold text-corporate text-sm mb-4">💳 Cryptographic Hardware & Ledger</h3>
                         <div class="space-y-3 text-xs">
-                            <div class="flex justify-between py-2 border-b border-slate-100"><span class="text-textMuted">Certificate Authority:</span> <span class="font-bold text-corporate">ArkSigner CA</span> <span class="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 ml-1">simulated</span></div>
+                            <div class="flex justify-between py-2 border-b border-slate-100"><span class="text-textMuted">Certificate Authority:</span> <span class="font-bold text-corporate">Qualified TSP (sample)</span> <span class="text-[10px] text-amber-700 bg-amber-50 border border-amber-200 rounded px-1.5 py-0.5 ml-1">simulated</span></div>
                             <div class="flex justify-between py-2 border-b border-slate-100"><span class="text-textMuted">Ledger Endpoint:</span> <span class="font-mono text-purple-700 font-bold">maresign-ledger-tr</span> <span class="text-[10px] text-textMuted font-normal">(sovereign region · simulated)</span></div>
                             <div class="flex justify-between py-2 border-b border-slate-100"><span class="text-textMuted">Hardware Security:</span> <span id="kyb-hw" class="font-bold text-corporate"></span></div>
                         </div>
                         <button onclick="toast('The evidence ledger is simulated in this demo; no live node is connected.')" class="w-full mt-6 py-2 border border-purple-300 text-purple-700 hover:bg-purple-50 text-xs font-bold rounded-lg transition-all">
-                            Ping ACL Hardware Node
+                            About the ledger connection
                         </button>
                     </div>
                 </div>
@@ -472,7 +472,7 @@
             <div id="modal-logs" class="bg-slate-900 text-cyan-400 font-mono text-[11px] p-4 rounded-lg h-48 overflow-y-auto mb-4 leading-relaxed"></div>
 
             <div id="interactive-sign-area" class="hidden">
-                <button onclick="executeSignature()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition-all">💳 Approve (ArkSigner QES / e-Seal)</button>
+                <button onclick="executeSignature()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition-all">💳 Approve with QES / e-Seal (simulated)</button>
             </div>
             <div id="smart-contract-area" class="hidden">
                 <button onclick="executeSmartContract()" class="w-full py-3 bg-purple-600 hover:bg-purple-700 text-white font-bold rounded-lg text-xs transition-all">🏦 Trigger Payment Condition (L/C Trigger)</button>
@@ -510,7 +510,7 @@
                 
                 <!-- Sahte Hex Kodları (Matrix efekti) -->
                 <div class="absolute bottom-2 left-0 w-full text-[8px] font-mono text-emerald-600/50 truncate px-4">
-                    0x9A2F... validating hash...
+                    simulated scan
                 </div>
             </div>
 
@@ -519,7 +519,7 @@
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-3">
                     <div class="flex items-center gap-2 mb-3">
                         <div class="w-6 h-6 bg-emerald-500 rounded-full flex items-center justify-center text-white text-xs">✓</div>
-                        <h3 class="font-bold text-emerald-800 text-sm">Valid Physical Title</h3>
+                        <h3 class="font-bold text-emerald-800 text-sm">Sample result: converted to paper</h3>
                     </div>
                     
                     <div class="space-y-2 text-xs">
@@ -532,8 +532,8 @@
                             <span class="font-bold text-red-600">ELECTRONIC NATURE CEASED</span>
                         </div>
                         <div class="flex justify-between border-b border-emerald-100 pb-1">
-                            <span class="text-emerald-700/70">Digital Twin:</span>
-                            <span class="font-bold text-emerald-900">Destroyed (Paper Fallback)</span>
+                            <span class="text-emerald-700/70">Electronic record:</span>
+                            <span class="font-bold text-emerald-900">Ceased to have effect (change of medium)</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-emerald-700/70">Authorized By:</span>
@@ -545,7 +545,7 @@
                 <!-- ACL Merkle Proof Kutusu -->
                 <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 text-[10px] font-mono text-slate-500">
                     <div class="flex justify-between mb-1"><span>Ledger:</span> <span class="text-purple-600 font-bold">Simulated</span></div>
-                    <div class="flex justify-between"><span>Merkle Root:</span> <span class="text-slate-700 truncate ml-2">0x9A2F8B4C...C8819D2A</span></div>
+                    <div class="flex justify-between"><span>Merkle Root:</span> <span class="text-slate-700 truncate ml-2">sample value, not checked</span></div>
                 </div>
             </div>
 
@@ -566,7 +566,7 @@
             'shipper': { name: 'Maresign Exporters', role: 'Shipper', mersis: '012345678900001', hw: 'National Smart Card v3' },
             'carrier': { name: 'Meridian Maritime', role: 'Carrier / Master', mersis: '045612378900012', hw: 'Mobile Signature (Master)' },
             'agent': { name: 'Port Customs Agency', role: 'Customs Agent', mersis: '098765432100088', hw: 'Corporate HSM e-Seal' },
-            'bank': { name: 'Global Bank PLC', role: 'Bank / Finance', mersis: '011122233300099', hw: 'Banking e-Seal (Level 4)' },
+            'bank': { name: 'Global Bank PLC', role: 'Bank / Finance', mersis: '011122233300099', hw: 'Qualified e-Seal' },
             'receiver': { name: 'Global Imports LLC', role: 'Receiver', mersis: 'US-EIN-987654321', hw: 'Cross-border QES' }
         };
 
@@ -742,7 +742,7 @@
                         <td class="p-4 font-semibold text-corporate whitespace-nowrap">${doc.name}</td>
                         <td class="p-4 text-slate-600 whitespace-nowrap">${kybData[doc.uploader].name.split(' (')[0]}</td>
                         <td class="p-4 text-slate-500 whitespace-nowrap">${doc.date}</td>
-                        <td class="p-4 whitespace-nowrap"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded text-[11px] font-semibold">✅ ArkSigner Sealed</span></td>
+                        <td class="p-4 whitespace-nowrap"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded text-[11px] font-semibold">Sealed (simulated)</span></td>
                         <td class="p-4 text-right whitespace-nowrap"><button onclick="viewDocumentTemplate('${doc.name}')" class="text-accentBlue hover:underline font-semibold">Review</button></td>
                     </tr>`;
             });
@@ -791,7 +791,7 @@
         }
         function viewDocumentTemplate(docName) {
             document.getElementById('template-modal-title').innerText = "Document Viewer";
-            document.getElementById('template-content').innerHTML = `<h1>${docName}</h1><p>ArkSigner e-Seal validation active.</p>`;
+            document.getElementById('template-content').innerHTML = `<h1>${docName}</h1><p>Sample document. The e-seal shown is simulated.</p>`;
             document.getElementById('btn-template-sign').style.display = 'none';
             document.getElementById('templateModal').style.display = 'flex';
         }
@@ -816,7 +816,7 @@
             setTimeout(() => { 
                 document.getElementById('qr-scanner-anim').style.display = 'none'; 
                 document.getElementById('qr-result').style.display = 'block'; 
-                document.getElementById('qr-status-text').innerText = "Cryptographic Proof Verified";
+                document.getElementById('qr-status-text').innerText = "Simulated result: no real document was checked";
             }, 1800);
         }
 
@@ -879,16 +879,16 @@
                 await new Promise(resolve => { signPromiseResolver = resolve; });
 
                 pb.style.width = '60%';
-                await addLog("> Signature Successful! (Qualified e-Seal Validated)", 20, 'text-emerald-400 font-bold');
+                await addLog("> Signature step completed (simulated, no certificate used)", 20, 'text-emerald-400 font-bold');
                 await addLog("> Connecting to evidence ledger (simulated)...", 15, 'text-purple-400');
                 
-                lastCreatedAclTx = 'ACL-WORM-' + Math.random().toString(36).substr(2, 10).toUpperCase();
+                lastCreatedAclTx = 'SIM-' + Math.random().toString(36).substr(2, 10).toUpperCase();
 
-                await addLog(`> [AZURE CCF LEDGER]: Append OK!`, 20, 'text-emerald-400');
-                await addLog(`> ACL Tx Receipt: ${lastCreatedAclTx}`, 10, 'text-purple-300 font-bold');
+                await addLog(`> [EVIDENCE LEDGER]: append simulated`, 20, 'text-emerald-400');
+                await addLog(`> Simulated receipt: ${lastCreatedAclTx}`, 10, 'text-purple-300 font-bold');
                 
                 pb.style.width = '100%';
-                await addLog("> Transaction immutably locked within the Azure WORM Vault.", 10, 'text-emerald-400');
+                await addLog("> Record added to the simulated ledger. Nothing left this page.", 10, 'text-emerald-400');
                 document.getElementById('close-btn').style.display = 'block'; document.getElementById('close-btn').innerText = "Complete";
             }
             else if (simType === 'lc') {
@@ -902,10 +902,10 @@
                 pb.style.width = '60%';
                 await addLog("> Appending payment proof to the evidence ledger (simulated)...", 15, 'text-purple-400');
                 
-                lastCreatedAclTx = 'ACL-WORM-' + Math.random().toString(36).substr(2, 10).toUpperCase();
+                lastCreatedAclTx = 'SIM-' + Math.random().toString(36).substr(2, 10).toUpperCase();
 
-                await addLog(`> ACL Tx Receipt: ${lastCreatedAclTx}`, 10, 'text-purple-300 font-bold');
-                await addLog("> $2,500,000 USD Released.", 20, 'text-emerald-400 font-bold');
+                await addLog(`> Simulated receipt: ${lastCreatedAclTx}`, 10, 'text-purple-300 font-bold');
+                await addLog("> $2,500,000 USD release simulated.", 20, 'text-emerald-400 font-bold');
                 pb.style.width = '100%';
                 document.getElementById('close-btn').style.display = 'block'; document.getElementById('close-btn').innerText = "Finalize Financial Action";
             }
@@ -917,7 +917,7 @@
         function closeActionModal() {
             document.getElementById('actionModal').style.display = 'none';
             const now = new Date();
-            const timeStr = `${now.getDate()} Aug ${now.getFullYear()} ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
+            const timeStr = `${now.getDate()} ${now.toLocaleString('en-GB', { month: 'short' })} ${now.getFullYear()} ${now.getHours()}:${now.getMinutes().toString().padStart(2, '0')}`;
             const myName = kybData[activeAccount].name.split(' (')[0];
             const ebl = eblDatabase.find(e => e.id === targetId);
 
@@ -946,18 +946,20 @@
             const receiptData = {
                 "ReceiptID": transactionId,
                 "Timestamp": new Date().toISOString(),
-                "LedgerEndpoint": "maresign-ledger-tr.confidential-ledger (simulated)",
+                "SimulationMode": true,
+                "Disclaimer": "SIMULATION ONLY. Not legal evidence. No ledger was contacted.",
+                "LedgerEndpoint": "SIMULATED",
                 "DocumentNo": belgeNo,
                 "ActionType": islemTipi,
-                "Status": "LOCKED_IMMUTABLE_WORM",
-                "Verification": "Merkle proof validated — SIMULATED"
+                "Status": "SIMULATED_RECORD",
+                "Verification": "NOT PERFORMED (simulation)"
             };
             const dataStr = JSON.stringify(receiptData, null, 2);
             const blob = new Blob([dataStr], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.href = url;
-            link.download = `Maresign-ACL-Receipt-${transactionId}.json`;
+            link.download = `Maresign-SIMULATED-Receipt-${transactionId}.json`;
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
